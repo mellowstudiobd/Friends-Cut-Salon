@@ -1,0 +1,672 @@
+{
+  "entities": {
+    "SalonSettings": {
+      "title": "SalonSettings",
+      "description": "Global configurable salon profile, hours, booking rules, and templates.",
+      "type": "object",
+      "properties": {
+        "salonName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "salonNameBn": { "type": "string", "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "logoUrl": { "type": "string", "maxLength": 1200 },
+        "address": { "type": "string", "maxLength": 300 },
+        "addressBn": { "type": "string", "maxLength": 300 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "whatsappNumber": { "type": "string", "maxLength": 32 },
+        "email": { "type": "string", "maxLength": 120 },
+        "defaultLanguage": { "type": "string", "enum": ["en", "bn"] },
+        "currency": { "type": "string", "enum": ["BDT"] },
+        "timezone": { "type": "string", "enum": ["Asia/Dhaka"] },
+        "slotIntervalMins": { "type": "integer" },
+        "defaultBufferMins": { "type": "integer" },
+        "bookingLeadTimeMins": { "type": "integer" },
+        "advanceBookingDays": { "type": "integer" },
+        "cancellationWindowMins": { "type": "integer" },
+        "rescheduleWindowMins": { "type": "integer" },
+        "depositRequired": { "type": "boolean" },
+        "depositPercent": { "type": "integer" },
+        "loyaltyEnabled": { "type": "boolean" },
+        "openingHours": { "type": "object" },
+        "weeklyOffDays": { "type": "array" },
+        "holidays": { "type": "array" },
+        "cancellationPolicy": { "type": "string", "maxLength": 600 },
+        "cancellationPolicyBn": { "type": "string", "maxLength": 600 },
+        "receiptFooter": { "type": "string", "maxLength": 300 },
+        "developerCredit": { "type": "string", "maxLength": 120 },
+        "banglaQrUrl": { "type": "string", "maxLength": 1200 },
+        "bkashNumber": { "type": "string", "maxLength": 32 },
+        "nagadNumber": { "type": "string", "maxLength": 32 },
+        "bankTransferInfo": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["salonName", "phone", "address", "defaultLanguage", "currency", "timezone", "slotIntervalMins", "updatedAt"]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authenticated user account and RBAC role assignment.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "photoURL": { "type": "string", "maxLength": 1200 },
+        "role": { "type": "string", "enum": ["owner", "manager", "cashier", "barber", "customer"] },
+        "staffId": { "type": "string", "maxLength": 128 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "isActive", "createdAt", "updatedAt"]
+    },
+    "StaffProfile": {
+      "title": "StaffProfile",
+      "description": "Public-safe barber and staff profile for showcase and slot selection.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "nameBn": { "type": "string", "maxLength": 100 },
+        "title": { "type": "string", "maxLength": 100 },
+        "titleBn": { "type": "string", "maxLength": 100 },
+        "role": { "type": "string", "enum": ["owner", "manager", "cashier", "barber"] },
+        "experienceYears": { "type": "integer" },
+        "specialities": { "type": "array" },
+        "bio": { "type": "string", "maxLength": 600 },
+        "bioBn": { "type": "string", "maxLength": 600 },
+        "photoUrl": { "type": "string", "maxLength": 1200 },
+        "portfolioImages": { "type": "array" },
+        "eligibleServiceIds": { "type": "array" },
+        "workingSchedule": { "type": "object" },
+        "offDays": { "type": "array" },
+        "breakTimes": { "type": "array" },
+        "leaveDates": { "type": "array" },
+        "isActive": { "type": "boolean" },
+        "isBookable": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["name", "title", "role", "isActive", "isBookable", "isDemo", "createdAt", "updatedAt"]
+    },
+    "StaffPrivate": {
+      "title": "StaffPrivate",
+      "description": "Restricted HR, contact, payroll, and commission rate fields for staff.",
+      "type": "object",
+      "properties": {
+        "staffId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "phone": { "type": "string", "maxLength": 32 },
+        "email": { "type": "string", "maxLength": 160 },
+        "employmentType": { "type": "string", "enum": ["full_time", "part_time", "commission_only"] },
+        "joiningDate": { "type": "string", "maxLength": 32 },
+        "commissionType": { "type": "string", "enum": ["percentage", "fixed", "hybrid"] },
+        "commissionRate": { "type": "number" },
+        "productCommissionRate": { "type": "number" },
+        "monthlySalaryPoisha": { "type": "integer" },
+        "dailyWagePoisha": { "type": "integer" },
+        "linkedUid": { "type": "string", "maxLength": 128 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["staffId", "employmentType", "commissionType", "commissionRate", "monthlySalaryPoisha", "isDemo", "createdAt", "updatedAt"]
+    },
+    "ServiceCategory": {
+      "title": "ServiceCategory",
+      "description": "Configurable service category.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "nameBn": { "type": "string", "maxLength": 80 },
+        "slug": { "type": "string", "maxLength": 80, "pattern": "^[a-z0-9_\\-]+$" },
+        "sortOrder": { "type": "integer" },
+        "isActive": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "sortOrder", "isActive", "isDemo", "createdAt", "updatedAt"]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "Configurable grooming service with Poisha pricing and duration.",
+      "type": "object",
+      "properties": {
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "nameBn": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 500 },
+        "descriptionBn": { "type": "string", "maxLength": 500 },
+        "photoUrl": { "type": "string", "maxLength": 1200 },
+        "pricePoisha": { "type": "integer" },
+        "promoPricePoisha": { "type": "integer" },
+        "durationMins": { "type": "integer" },
+        "bufferMins": { "type": "integer" },
+        "eligibleStaffIds": { "type": "array" },
+        "isActive": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["categoryId", "name", "pricePoisha", "durationMins", "bufferMins", "isActive", "isDemo", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Private customer CRM record.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 32 },
+        "email": { "type": "string", "maxLength": 160 },
+        "totalVisits": { "type": "integer" },
+        "totalSpentPoisha": { "type": "integer" },
+        "lastVisitAt": { "type": "string", "maxLength": 64 },
+        "favouriteStaffId": { "type": "string", "maxLength": 128 },
+        "preferredHaircut": { "type": "string", "maxLength": 200 },
+        "notes": { "type": "string", "maxLength": 600 },
+        "tags": { "type": "array" },
+        "loyaltyPoints": { "type": "integer" },
+        "membershipTier": { "type": "string", "enum": ["none", "silver", "gold", "vip"] },
+        "membershipExpiry": { "type": "string", "maxLength": 32 },
+        "requestedMembershipTier": { "type": "string", "enum": ["silver", "gold", "vip"] },
+        "membershipPaymentTrxId": { "type": "string", "maxLength": 120 },
+        "membershipPaymentStatus": { "type": "string", "enum": ["none", "pending_manual", "verified", "rejected"] },
+        "status": { "type": "string", "enum": ["active", "inactive", "blocked"] },
+        "linkedUid": { "type": "string", "maxLength": 128 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "totalVisits", "loyaltyPoints", "status", "isDemo", "createdAt", "updatedAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Online or walk-in booking appointment with full lifecycle.",
+      "type": "object",
+      "properties": {
+        "bookingCode": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lockId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "source": { "type": "string", "enum": ["online", "walk_in", "admin"] },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "customerPhone": { "type": "string", "minLength": 6, "maxLength": 32 },
+        "customerEmail": { "type": "string", "maxLength": 160 },
+        "staffId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "staffName": { "type": "string", "maxLength": 120 },
+        "serviceIds": { "type": "array" },
+        "serviceSummary": { "type": "array" },
+        "dateStr": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "startMin": { "type": "integer" },
+        "endMin": { "type": "integer" },
+        "totalDurationMins": { "type": "integer" },
+        "totalPricePoisha": { "type": "integer" },
+        "depositRequiredPoisha": { "type": "integer" },
+        "paymentMethod": { "type": "string", "enum": ["cash", "bkash", "nagad", "bank_transfer", "card_terminal", "other"] },
+        "paymentTrxId": { "type": "string", "maxLength": 120 },
+        "paymentSenderLast4": { "type": "string", "maxLength": 8 },
+        "paymentVerificationStatus": { "type": "string", "enum": ["unpaid", "pending_manual", "verified", "rejected"] },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "checked_in", "waiting", "in_service", "completed", "cancelled", "no_show"] },
+        "queueOrder": { "type": "integer" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "haircutPreference": { "type": "string", "maxLength": 200 },
+        "statusHistory": { "type": "array" },
+        "posSaleId": { "type": "string", "maxLength": 128 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingCode", "source", "customerName", "customerPhone", "staffId", "serviceIds", "dateStr", "startMin", "endMin", "totalDurationMins", "totalPricePoisha", "status", "isDemo", "createdAt", "updatedAt"]
+    },
+    "BookingLock": {
+      "title": "BookingLock",
+      "description": "Non-PII atomic slot lock preventing double booking and overlapping schedules.",
+      "type": "object",
+      "properties": {
+        "staffId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dateStr": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "startMin": { "type": "integer" },
+        "endMin": { "type": "integer" },
+        "status": { "type": "string", "enum": ["held", "confirmed", "released"] },
+        "bookingCode": { "type": "string", "maxLength": 32 },
+        "appointmentId": { "type": "string", "maxLength": 128 },
+        "expiresAtMs": { "type": "integer" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["staffId", "dateStr", "startMin", "endMin", "status", "expiresAtMs", "isDemo", "createdAt", "updatedAt"]
+    },
+    "BookingReceipt": {
+      "title": "BookingReceipt",
+      "description": "Lookup-by-secret-key confirmation snapshot for My Booking page without exposing list queries.",
+      "type": "object",
+      "properties": {
+        "appointmentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bookingCode": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerFirstName": { "type": "string", "maxLength": 60 },
+        "phoneLast4": { "type": "string", "maxLength": 4 },
+        "staffId": { "type": "string", "maxLength": 128 },
+        "staffName": { "type": "string", "maxLength": 120 },
+        "serviceNames": { "type": "array" },
+        "dateStr": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "startMin": { "type": "integer" },
+        "endMin": { "type": "integer" },
+        "totalPricePoisha": { "type": "integer" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "checked_in", "waiting", "in_service", "completed", "cancelled", "no_show"] },
+        "lockId": { "type": "string", "maxLength": 128 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appointmentId", "bookingCode", "staffId", "dateStr", "startMin", "endMin", "totalPricePoisha", "status", "isDemo", "createdAt", "updatedAt"]
+    },
+    "PosSale": {
+      "title": "PosSale",
+      "description": "POS billing invoice with services, products, discounts, and payment totals in Poisha.",
+      "type": "object",
+      "properties": {
+        "invoiceNumber": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "saleType": { "type": "string", "enum": ["appointment", "walk_in", "retail"] },
+        "appointmentId": { "type": "string", "maxLength": 128 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerPhone": { "type": "string", "maxLength": 32 },
+        "customerEmail": { "type": "string", "maxLength": 160 },
+        "items": { "type": "array" },
+        "subtotalPoisha": { "type": "integer" },
+        "discountPoisha": { "type": "integer" },
+        "totalPoisha": { "type": "integer" },
+        "paidPoisha": { "type": "integer" },
+        "refundedPoisha": { "type": "integer" },
+        "paymentStatus": { "type": "string", "enum": ["paid", "partial", "refunded", "void"] },
+        "paymentMethodsSummary": { "type": "array" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "emailReceiptStatus": { "type": "string", "enum": ["none", "sent", "failed", "not_configured"] },
+        "emailReceiptSentAt": { "type": "string", "maxLength": 64 },
+        "cashSessionId": { "type": "string", "maxLength": 128 },
+        "cashierUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "dateStr": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["invoiceNumber", "saleType", "items", "subtotalPoisha", "discountPoisha", "totalPoisha", "paidPoisha", "paymentStatus", "cashierUid", "dateStr", "isDemo", "createdAt", "updatedAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Immutable payment or refund tender line.",
+      "type": "object",
+      "properties": {
+        "saleId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "invoiceNumber": { "type": "string", "maxLength": 32 },
+        "method": { "type": "string", "enum": ["cash", "bkash", "nagad", "bank_transfer", "card_terminal", "other"] },
+        "amountPoisha": { "type": "integer" },
+        "direction": { "type": "string", "enum": ["inflow", "refund"] },
+        "verificationStatus": { "type": "string", "enum": ["verified", "pending_manual", "reversed"] },
+        "reference": { "type": "string", "maxLength": 120 },
+        "cashSessionId": { "type": "string", "maxLength": 128 },
+        "recordedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "dateStr": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["saleId", "method", "amountPoisha", "direction", "verificationStatus", "recordedBy", "dateStr", "isDemo", "createdAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Business expense record.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "enum": ["rent", "electricity", "water", "salary", "product_purchase", "equipment", "maintenance", "marketing", "other"] },
+        "amountPoisha": { "type": "integer" },
+        "description": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "vendor": { "type": "string", "maxLength": 120 },
+        "paymentMethod": { "type": "string", "enum": ["cash", "bkash", "nagad", "bank_transfer", "card_terminal", "other"] },
+        "dateStr": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "receiptUrl": { "type": "string", "maxLength": 500 },
+        "cashSessionId": { "type": "string", "maxLength": 128 },
+        "recordedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["category", "amountPoisha", "description", "paymentMethod", "dateStr", "recordedBy", "isDemo", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Retail or back-bar grooming product inventory item.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "sku": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "category": { "type": "string", "maxLength": 80 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "purchaseCostPoisha": { "type": "integer" },
+        "sellingPricePoisha": { "type": "integer" },
+        "currentStock": { "type": "integer" },
+        "minStock": { "type": "integer" },
+        "supplierId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "sku", "category", "purchaseCostPoisha", "sellingPricePoisha", "currentStock", "minStock", "status", "isDemo", "createdAt", "updatedAt"]
+    },
+    "StockMovement": {
+      "title": "StockMovement",
+      "description": "Immutable inventory ledger movement.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "maxLength": 120 },
+        "type": { "type": "string", "enum": ["purchase", "sale", "adjustment", "consumption", "refund_return"] },
+        "quantityDelta": { "type": "integer" },
+        "previousStock": { "type": "integer" },
+        "newStock": { "type": "integer" },
+        "unitCostPoisha": { "type": "integer" },
+        "referenceId": { "type": "string", "maxLength": 128 },
+        "reason": { "type": "string", "maxLength": 240 },
+        "recordedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "type", "quantityDelta", "previousStock", "newStock", "recordedBy", "isDemo", "createdAt"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Product and supply vendor record.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "contactPerson": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "email": { "type": "string", "maxLength": 160 },
+        "address": { "type": "string", "maxLength": 300 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "status", "isDemo", "createdAt", "updatedAt"]
+    },
+    "Attendance": {
+      "title": "Attendance",
+      "description": "Staff daily check-in, check-out, late arrival, and leave record.",
+      "type": "object",
+      "properties": {
+        "staffId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "staffName": { "type": "string", "maxLength": 120 },
+        "dateStr": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "status": { "type": "string", "enum": ["present", "late", "half_day", "leave", "absent"] },
+        "checkInTime": { "type": "string", "maxLength": 32 },
+        "checkOutTime": { "type": "string", "maxLength": 32 },
+        "notes": { "type": "string", "maxLength": 300 },
+        "recordedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["staffId", "dateStr", "status", "recordedBy", "isDemo", "createdAt", "updatedAt"]
+    },
+    "CashSession": {
+      "title": "CashSession",
+      "description": "Daily cashier drawer shift with reconciliation and lock.",
+      "type": "object",
+      "properties": {
+        "dateStr": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "openedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "closedBy": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["open", "closed"] },
+        "openingCashPoisha": { "type": "integer" },
+        "cashSalesPoisha": { "type": "integer" },
+        "cashRefundsPoisha": { "type": "integer" },
+        "cashExpensesPoisha": { "type": "integer" },
+        "cashAddedPoisha": { "type": "integer" },
+        "cashRemovedPoisha": { "type": "integer" },
+        "expectedClosingPoisha": { "type": "integer" },
+        "actualCountedPoisha": { "type": "integer" },
+        "variancePoisha": { "type": "integer" },
+        "digitalSummary": { "type": "object" },
+        "adjustmentReason": { "type": "string", "maxLength": 400 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dateStr", "openedBy", "status", "openingCashPoisha", "cashSalesPoisha", "cashRefundsPoisha", "cashExpensesPoisha", "cashRemovedPoisha", "expectedClosingPoisha", "isDemo", "createdAt", "updatedAt"]
+    },
+    "Commission": {
+      "title": "Commission",
+      "description": "Auditable barber commission entry or reversal linked to a POS sale.",
+      "type": "object",
+      "properties": {
+        "staffId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "staffName": { "type": "string", "maxLength": 120 },
+        "saleId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "invoiceNumber": { "type": "string", "maxLength": 32 },
+        "itemName": { "type": "string", "maxLength": 120 },
+        "itemType": { "type": "string", "enum": ["service", "product"] },
+        "baseAmountPoisha": { "type": "integer" },
+        "commissionRate": { "type": "number" },
+        "commissionPoisha": { "type": "integer" },
+        "status": { "type": "string", "enum": ["earned", "reversed", "paid"] },
+        "dateStr": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["staffId", "saleId", "itemType", "baseAmountPoisha", "commissionPoisha", "status", "dateStr", "isDemo", "createdAt", "updatedAt"]
+    },
+    "SalaryRecord": {
+      "title": "SalaryRecord",
+      "description": "Monthly salary, daily wage, advance, deduction, and payout record.",
+      "type": "object",
+      "properties": {
+        "staffId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "staffName": { "type": "string", "maxLength": 120 },
+        "periodMonth": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}$" },
+        "baseSalaryPoisha": { "type": "integer" },
+        "commissionPoisha": { "type": "integer" },
+        "advanceDeductedPoisha": { "type": "integer" },
+        "attendanceDeductionPoisha": { "type": "integer" },
+        "netPayablePoisha": { "type": "integer" },
+        "status": { "type": "string", "enum": ["draft", "approved", "paid"] },
+        "paidAt": { "type": "string", "maxLength": 64 },
+        "notes": { "type": "string", "maxLength": 300 },
+        "recordedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["staffId", "periodMonth", "baseSalaryPoisha", "commissionPoisha", "netPayablePoisha", "status", "recordedBy", "isDemo", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app notification for staff and booking events.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["booking_new", "booking_confirmed", "booking_cancelled", "booking_rescheduled", "reminder", "low_stock", "system"] },
+        "title": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 400 },
+        "targetRole": { "type": "string", "enum": ["all_staff", "owner", "manager", "cashier", "barber"] },
+        "targetStaffId": { "type": "string", "maxLength": 128 },
+        "referenceId": { "type": "string", "maxLength": 128 },
+        "isRead": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "title", "message", "targetRole", "isRead", "isDemo", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable administrative and financial audit trail.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "action": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "entityType": { "type": "string", "maxLength": 64 },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "action", "entityType", "entityId", "createdAt"]
+    },
+    "LoyaltyProgram": {
+      "title": "LoyaltyProgram",
+      "description": "Configurable loyalty package or discount plan.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "nameBn": { "type": "string", "maxLength": 120 },
+        "tier": { "type": "string", "enum": ["silver", "gold", "vip", "package"] },
+        "discountPercent": { "type": "integer" },
+        "pointsPer100Bdt": { "type": "integer" },
+        "validityDays": { "type": "integer" },
+        "pricePoisha": { "type": "integer" },
+        "isActive": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "tier", "discountPercent", "pointsPer100Bdt", "isActive", "isDemo", "createdAt", "updatedAt"]
+    },
+    "Counter": {
+      "title": "Counter",
+      "description": "Atomic sequential identifier counter for bookings and invoices.",
+      "type": "object",
+      "properties": {
+        "seq": { "type": "integer" },
+        "prefix": { "type": "string", "maxLength": 20 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["seq", "prefix", "updatedAt"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Editable cut and grooming portfolio lookbook item.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "titleBn": { "type": "string", "maxLength": 120 },
+        "subtitle": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "maxLength": 80 },
+        "photoUrl": { "type": "string", "maxLength": 1200 },
+        "staffId": { "type": "string", "maxLength": 128 },
+        "sortOrder": { "type": "integer" },
+        "isActive": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "photoUrl", "sortOrder", "isActive", "isDemo", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/salonSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SalonSettings" },
+      "description": "Salon configuration document (default)."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "User accounts and RBAC roles."
+    },
+    "/staff/{staffId}": {
+      "schema": { "$ref": "#/entities/StaffProfile" },
+      "description": "Public barber profiles, schedules, and service eligibility."
+    },
+    "/staffPrivate/{staffId}": {
+      "schema": { "$ref": "#/entities/StaffPrivate" },
+      "description": "Private staff HR, phone, salary, and commission configurations."
+    },
+    "/serviceCategories/{categoryId}": {
+      "schema": { "$ref": "#/entities/ServiceCategory" },
+      "description": "Service categories."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/Service" },
+      "description": "Salon services catalogue."
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Private customer records."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "All online, walk-in, and admin-created appointments."
+    },
+    "/bookingLocks/{lockId}": {
+      "schema": { "$ref": "#/entities/BookingLock" },
+      "description": "Non-PII atomic slot locks for availability calculation and double-booking prevention."
+    },
+    "/bookingReceipts/{receiptKey}": {
+      "schema": { "$ref": "#/entities/BookingReceipt" },
+      "description": "Exact-key confirmation receipt lookup for customers without exposing appointments list."
+    },
+    "/counters/{counterId}": {
+      "schema": { "$ref": "#/entities/Counter" },
+      "description": "Sequential booking and invoice counters."
+    },
+    "/posSales/{saleId}": {
+      "schema": { "$ref": "#/entities/PosSale" },
+      "description": "POS sales and invoices."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Immutable payment and refund records."
+    },
+    "/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Business expense records."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Inventory products."
+    },
+    "/stockMovements/{movementId}": {
+      "schema": { "$ref": "#/entities/StockMovement" },
+      "description": "Immutable inventory stock movements."
+    },
+    "/suppliers/{supplierId}": {
+      "schema": { "$ref": "#/entities/Supplier" },
+      "description": "Suppliers and vendors."
+    },
+    "/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/Attendance" },
+      "description": "Staff attendance logs."
+    },
+    "/cashSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/CashSession" },
+      "description": "Daily cash drawer sessions."
+    },
+    "/commissions/{commissionId}": {
+      "schema": { "$ref": "#/entities/Commission" },
+      "description": "Auditable barber commission records."
+    },
+    "/salaryRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/SalaryRecord" },
+      "description": "Staff payroll and salary disbursement records."
+    },
+    "/loyaltyPrograms/{programId}": {
+      "schema": { "$ref": "#/entities/LoyaltyProgram" },
+      "description": "Configurable membership and loyalty tiers."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "In-app staff and booking notifications."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable audit trail."
+    },
+    "/galleryItems/{itemId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Editable haircut portfolio gallery items."
+    }
+  }
+}

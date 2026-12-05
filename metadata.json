@@ -1,0 +1,6 @@
+{
+  "name": "Friends Cut Salon",
+  "description": "Complete Barber Booking & Business Management System for Friend's Cut Salon & Gents Parlour in Aftabnagar, Dhaka.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
